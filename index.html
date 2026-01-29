@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>www.darksmile.aternos.me</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #000;
+    color: #fff;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Fondo líneas */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.04),
+        rgba(255,255,255,0.04) 1px,
+        transparent 1px,
+        transparent 70px
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+.topbar {
+    height: 50px;
+    background: #000;
+    border-bottom: 1px solid #222;
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+    font-weight: bold;
+    position: relative;
+    z-index: 2;
+}
+
+.container {
+    display: flex;
+    height: calc(100vh - 50px);
+    position: relative;
+    z-index: 2;
+}
+
+.sidebar {
+    width: 220px;
+    background: #111;
+    padding: 20px;
+}
+
+.sidebar button {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 12px;
+    background: #000;
+    color: #fff;
+    border: 1px solid #333;
+    cursor: pointer;
+}
+.sidebar button:hover { background:#222; }
+
+.content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu {
+    display: none;
+    background: #111;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 260px;
+}
+
+.menu.active { display: block; }
+
+.menu button {
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px;
+    background: #000;
+    color: #fff;
+    border: 1px solid #333;
+    cursor: pointer;
+}
+.menu button:hover { background:#222; }
+</style>
+</head>
+<body>
+
+<div class="topbar">www.darksmile.aternos.me</div>
+<div id="mensaje" style="display:none; position:fixed; top:50px; left:0; width:100%; background:#111; border-bottom:1px solid #333; text-align:center; padding:10px; z-index:3; font-weight:bold;">Crear ticket en compras</div>
+
+<div class="container">
+    <div class="sidebar">
+        <button data-menu="principal">Inicio</button>
+        <button data-menu="rangos">Rangos</button>
+        <button data-menu="unban">Unban</button>
+        <button data-menu="kits">Kits</button>
+        <button data-menu="otros">Otros</button>
+    </div>
+
+    <div class="content">
+        <div class="menu active" id="principal">
+            <h2>Bienvenido</h2>
+            <p>Elegí una opción del menú</p>
+        </div>
+
+        <div class="menu" id="rangos">
+            <h2>Rangos</h2>
+            <button onclick="irDiscord()">Carbón – 0,30 USD</button>
+            <button onclick="irDiscord()">Cobre – 0,70 USD</button>
+            <button onclick="irDiscord()">Hierro – 1 USD</button>
+            <button onclick="irDiscord()">Diamante – 2 USD</button>
+            <button onclick="irDiscord()">Netherite – 3 USD</button>
+            <button onclick="irDiscord()">Smile – 5 USD</button>
+            <button onclick="irDiscord()">DarkSmile – 6 USD</button>
+        </div>
+
+        <div class="menu" id="unban">
+            <h2>Unban</h2>
+            <button onclick="irDiscord()">Unban 30 días – 5 USD</button>
+            <button onclick="irDiscord()">Unban Estafas – 4 USD</button>
+            <button onclick="irDiscord()">Unban Permanente – Ticket</button>
+            <button onclick="irDiscord()">Unban IP – 7 USD</button>
+        </div>
+
+        <div class="menu" id="kits">
+            <h2>Kits</h2>
+            <button onclick="irDiscord()">Shadow Freddy – 4 USD</button>
+            <button onclick="irDiscord()">Shadow Bonny – 3 USD</button>
+            <button onclick="irDiscord()">Golden Freddy – 2 USD</button>
+        </div>
+
+        <div class="menu" id="otros">
+            <h2>Otros</h2>
+            <button onclick="irDiscord()">Pico 3x3 – 5 USD</button>
+            <button onclick="irDiscord()">Totem múltiple (16) – 6 USD</button>
+            <button onclick="irDiscord()">Rangos personalizados – Ticket</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const menus = document.querySelectorAll('.menu');
+const buttons = document.querySelectorAll('[data-menu]');
+
+buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        menus.forEach(m => m.classList.remove('active'));
+        const target = document.getElementById(btn.dataset.menu);
+        if (target) target.classList.add('active');
+    });
+});
+
+function irDiscord() {
+    const msg = document.getElementById('mensaje');
+    msg.style.display = 'block';
+    clearTimeout(msg.timer);
+    msg.timer = setTimeout(() => {
+        msg.style.display = 'none';
+    }, 5000);
+}
+</script>
+
+</body>
+</html>
